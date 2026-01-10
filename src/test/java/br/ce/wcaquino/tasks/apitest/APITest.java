@@ -42,4 +42,17 @@ public class APITest {
 			.statusCode(400)
 			.body("message", CoreMatchers.is("Due date must not be in past"));
 	}
+	
+	@Test
+	public void deveRemoverTarefaComSucesso() {
+		Integer id = RestAssured.given().contentType(ContentType.JSON)
+		.body("{ \"task\": \"Tarefa para Remoção\", \"dueDate\": \"2030-12-30\" }")		
+		.when()
+			.post("/todo")
+		.then()
+			.statusCode(201)
+			.extract().path("id");
+		
+		RestAssured.given().when().delete("/todo/" + id).then().statusCode(204);
+	}
 }
