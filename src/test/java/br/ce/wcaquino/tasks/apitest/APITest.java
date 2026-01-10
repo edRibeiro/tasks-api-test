@@ -48,7 +48,7 @@ public class APITest {
 		Integer id = RestAssured.given().contentType(ContentType.JSON)
 		.body("{ \"task\": \"Tarefa para Remoção\", \"dueDate\": \"2030-12-30\" }")		
 		.when()
-			.post("/todo")
+			.delete("/todo")
 		.then()
 			.statusCode(201)
 			.extract().path("id");
